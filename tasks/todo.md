@@ -24,17 +24,17 @@
 - Liedtexte aus den Sammlungen werden nicht übernommen (nur Titel). 610 Titel: 113 Ladainhas, 472 Corridos und Quadras, 19 Maculelê, 6 Samba de roda.
 - Dubletten-Erkennung über die ersten 3 Wörter ohne Ausrufe (ê, iê, ai …); Schreibvarianten können vereinzelt doppelt bleiben oder ein Songbook-Lied noch einmal auftauchen (z. B. „Apanha a Laranja“).
 
-# Plan: Lieder einfach hinzufügen (2026-12-10, zur Abstimmung)
+# Plan: Lieder einfach hinzufügen (2026-12-10, abgestimmt)
 
 Ziel: Die Seite zeigt nur Lieder mit Text. Ein neues Lied = eine neue Datei, sonst nichts.
 
-- [ ] Liedverzeichnis `songs.html` und den Link „Song index“ wieder entfernen (Seite = die 34 Lieder)
-- [ ] Ordner `songs/` mit einer Datei pro Lied (Format siehe unten)
-- [ ] Die 34 vorhandenen Lieder per Skript aus `index.html` in `songs/*.md` umwandeln (mechanisch, nichts von Hand)
-- [ ] `build.py` erzeugt `index.html` aus `songs/` (gleiches Aussehen, Inhaltsverzeichnis, Suche, Filter, alphabetisch je Typ)
-- [ ] Prüfen: neu erzeugte Seite enthält denselben Text wie die alte (Textvergleich), Aufnahmen laufen
-- [ ] GitHub Action: bei jedem Push `build.py` ausführen und die Seite veröffentlichen (Pages auf „GitHub Actions“ umstellen)
-- [ ] `songs/_vorlage.md` und Anleitung im README
+- [x] Liedverzeichnis `songs.html` und den Link „Song index“ wieder entfernen (Seite = die 34 Lieder)
+- [x] Ordner `songs/` mit einer Datei pro Lied (Format siehe unten)
+- [x] Die 34 vorhandenen Lieder per Skript aus `index.html` in `songs/*.md` umwandeln (mechanisch, nichts von Hand)
+- [x] `build.py` erzeugt `index.html` aus `songs/` (gleiches Aussehen, Inhaltsverzeichnis, Suche, Filter, alphabetisch je Typ)
+- [x] Prüfen: neu erzeugte Seite enthält denselben Text wie die alte (Textvergleich), Aufnahmen laufen
+- [x] GitHub Action: bei jedem Push `build.py` ausführen und die Seite veröffentlichen (Pages auf „GitHub Actions“ umstellen)
+- [x] `songs/_vorlage.md` und Anleitung im README
 - [ ] Testlied über die GitHub-Weboberfläche anlegen, live prüfen, wieder löschen
 
 Dateiformat `songs/<name>.md`:
