@@ -35,7 +35,7 @@ Ziel: Die Seite zeigt nur Lieder mit Text. Ein neues Lied = eine neue Datei, son
 - [x] Prüfen: neu erzeugte Seite enthält denselben Text wie die alte (Textvergleich), Aufnahmen laufen
 - [x] GitHub Action: bei jedem Push `build.py` ausführen und die Seite veröffentlichen (Pages auf „GitHub Actions“ umstellen)
 - [x] `songs/_vorlage.md` und Anleitung im README
-- [ ] Testlied über die GitHub-Weboberfläche anlegen, live prüfen, wieder löschen
+- [x] Testlied über die GitHub-API anlegen (wie über die Weboberfläche), live prüfen, wieder löschen
 
 Dateiformat `songs/<name>.md`:
 
@@ -55,3 +55,9 @@ Dateiformat `songs/<name>.md`:
 
     ## Notes
     Freitext zur Bedeutung (optional)
+
+## Review (Lieder einfach hinzufügen)
+- 34 Lieder per Skript in `songs/*.md` überführt; Vergleich alt/neu je Lied: gleicher Text, gleiche Links und Medien, gleiche Strophen-Klassen. Einzige Abweichung: bei „Eu vou botar minha rede na varanda“ stehen die Notizen jetzt vor den Aufnahmen.
+- Nebenbei behoben: Das Inhaltsverzeichnis zeigte nur 30 von 34 Liedern, die Kopfzeile „Songs“ nannte 32 statt 30.
+- Pages baut jetzt per GitHub Action (`build_type: workflow`); `index.html` wird nicht mehr eingecheckt.
+- Live geprüft: 34 Lieder, `songs.html` 404; Testlied per Commit angelegt → nach ca. 1 Minute online (35), gelöscht → wieder 34. Lied ohne Text bricht den Build mit Fehlermeldung ab (lokal geprüft).
