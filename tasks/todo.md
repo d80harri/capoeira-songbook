@@ -23,3 +23,35 @@
 ## Review
 - Liedtexte aus den Sammlungen werden nicht übernommen (nur Titel). 610 Titel: 113 Ladainhas, 472 Corridos und Quadras, 19 Maculelê, 6 Samba de roda.
 - Dubletten-Erkennung über die ersten 3 Wörter ohne Ausrufe (ê, iê, ai …); Schreibvarianten können vereinzelt doppelt bleiben oder ein Songbook-Lied noch einmal auftauchen (z. B. „Apanha a Laranja“).
+
+# Plan: Lieder einfach hinzufügen (2026-12-10, zur Abstimmung)
+
+Ziel: Die Seite zeigt nur Lieder mit Text. Ein neues Lied = eine neue Datei, sonst nichts.
+
+- [ ] Liedverzeichnis `songs.html` und den Link „Song index“ wieder entfernen (Seite = die 34 Lieder)
+- [ ] Ordner `songs/` mit einer Datei pro Lied (Format siehe unten)
+- [ ] Die 34 vorhandenen Lieder per Skript aus `index.html` in `songs/*.md` umwandeln (mechanisch, nichts von Hand)
+- [ ] `build.py` erzeugt `index.html` aus `songs/` (gleiches Aussehen, Inhaltsverzeichnis, Suche, Filter, alphabetisch je Typ)
+- [ ] Prüfen: neu erzeugte Seite enthält denselben Text wie die alte (Textvergleich), Aufnahmen laufen
+- [ ] GitHub Action: bei jedem Push `build.py` ausführen und die Seite veröffentlichen (Pages auf „GitHub Actions“ umstellen)
+- [ ] `songs/_vorlage.md` und Anleitung im README
+- [ ] Testlied über die GitHub-Weboberfläche anlegen, live prüfen, wieder löschen
+
+Dateiformat `songs/<name>.md`:
+
+    ---
+    title: Titel des Lieds
+    type: corrido            # ladainha | louvacao | corrido
+    youtube: https://…       # optional
+    audio: audio/datei.m4a   # optional
+    ---
+
+    ## Solo
+    Portugiesische Zeile | English line
+    Zeile ohne Übersetzung
+
+    ## Coro
+    …
+
+    ## Notes
+    Freitext zur Bedeutung (optional)
